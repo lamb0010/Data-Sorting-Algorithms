@@ -135,6 +135,19 @@ void heapSort(int a[], int n) {
     }
 }
 
+void shellSort(int a[], int n) {
+    for (int gap = n / 2; gap > 0; gap = gap / 2) {
+        for (int i = gap; i < n; i++) {
+            int temp = a[i];
+            int j;
+            for (j = i; j >=gap && a[j-gap] > temp; j -= gap) {
+                a[j] = a[j-gap];
+            }
+            a[j]=temp;
+        }
+    }
+}
+
 int randBetween() {
     const int minvalue = -1000;
     const int maxvalue = 1000;
@@ -209,6 +222,16 @@ int main() {
             printArray(a,n);
             cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
 
+            copy(b,b+n,a);
+            start = chrono::high_resolution_clock::now();
+            shellSort(a,n);
+            end = chrono::high_resolution_clock::now();
+            duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
+            duration_us = duration_ns /1000.0;
+            duration_ms = duration_ns /1000000.0;
+            cout<<"\n(SHELL)Sorted Array : "<<endl;
+            printArray(a,n);
+            cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
             return 0;
     }
 

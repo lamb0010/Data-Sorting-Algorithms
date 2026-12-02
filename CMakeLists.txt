@@ -18,14 +18,14 @@ find_package(OpenGL REQUIRED)
 
 add_executable(ALGA1T1
         main.cpp
-        imgui.cpp
-        imgui_draw.cpp
-        imgui_tables.cpp
-        imgui_widgets.cpp
-        imgui_impl_glfw.cpp
-        imgui_impl_opengl3.cpp
-        implot.cpp
-        implot_items.cpp
+        ThirdParty/imgui.cpp
+        ThirdParty/imgui_draw.cpp
+        ThirdParty/imgui_tables.cpp
+        ThirdParty/imgui_widgets.cpp
+        ThirdParty/imgui_impl_glfw.cpp
+        ThirdParty/imgui_impl_opengl3.cpp
+        ThirdParty/implot.cpp
+        ThirdParty/implot_items.cpp
 )
 
 target_include_directories(ALGA1T1 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

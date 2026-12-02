@@ -51,7 +51,8 @@ void insertionSort(int a[], int n) {
 void merge(int a[], int m, int l, int r) {
     int mid = m - l + 1;
     int nid = r - m;
-    int L[mid], R[nid];
+    auto *L = new int [mid];
+    auto *R = new int [nid];
 
     for (int i = 0; i < mid; i++) {
         L[i] = a[l + i];
@@ -80,6 +81,8 @@ void merge(int a[], int m, int l, int r) {
         j++;
         k++;
     }
+    delete[] R;
+    delete[] L;
 }
 
 //MS
@@ -172,8 +175,8 @@ void shellSort(int a[], int n) {
 
 //Number Generator
 int randBetween() {
-    const int minvalue = -1000;
-    const int maxvalue = 1000;
+    const int minvalue = -10000;
+    const int maxvalue = 10000;
     static std::mt19937 prng(random_device{}());
     std::uniform_int_distribution<int> dist(minvalue, maxvalue);
     return dist(prng);
@@ -181,9 +184,9 @@ int randBetween() {
 
 //Benchmark Structure
 struct BenchmarkState {
-    int n = 1000; //Default Value
+    int n = 50; //Default Value
     bool print_to_console = false;
-    const char* labels[6] = {"INSERTION", "BUBBLE", "MERGE", "QUICK", "HEAP", "SHELL"}; //Name to the bar charts
+    const char* labels[6] = {"INSERTION", "BUBBLE", "MERGE", "QUICK", "HEAP", "SHELL"}; //Names for the bar charts
 
     double latest_ns[6] = {0.0};
     double latest_ms[6] = {0.0};
@@ -210,13 +213,16 @@ void RunBenchmark(BenchmarkState& state) {
     auto end = chrono::high_resolution_clock::now();
     auto duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
     double duration_us = duration_ns /1000.0;
+    if (duration_us < 0.001) duration_us = 0.001;
     double duration_ms = duration_ns /1000000.0;
     state.latest_ns[0] = (double)duration_ns;
     state.latest_us[0] = duration_us;
     state.latest_ms[0] = duration_ms;
-    cout<<"\n(INSERTION)Sorted Array : "<<endl;
-    printArray(a,n);
-    cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    if (state.print_to_console) {
+        cout<<"\n(INSERTION)Sorted Array : "<<endl;
+        printArray(a,n);
+        cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    }
 
     //BS.TIME
     copy(b,b+n,a);
@@ -225,13 +231,16 @@ void RunBenchmark(BenchmarkState& state) {
     end = chrono::high_resolution_clock::now();
     duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
     duration_us = duration_ns /1000.0;
+    if (duration_us < 0.001) duration_us = 0.001;
     duration_ms = duration_ns /1000000.0;
     state.latest_ns[1] = (double)duration_ns;
     state.latest_us[1] = duration_us;
     state.latest_ms[1] = duration_ms;
-    cout<<"\n(BUBBLE)Sorted Array : "<<endl;
-    printArray(a,n);
-    cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    if (state.print_to_console) {
+        cout<<"\n(BUBBLE)Sorted Array : "<<endl;
+        printArray(a,n);
+        cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    }
 
     //MS.TIME
     copy(b,b+n,a);
@@ -240,14 +249,16 @@ void RunBenchmark(BenchmarkState& state) {
     end = chrono::high_resolution_clock::now();
     duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
     duration_us = duration_ns /1000.0;
+    if (duration_us < 0.001) duration_us = 0.001;
     duration_ms = duration_ns /1000000.0;
     state.latest_ns[2] = (double)duration_ns;
     state.latest_us[2] = duration_us;
     state.latest_ms[2] = duration_ms;
-    cout<<"\n(MERGE)Sorted Array : "<<endl;
-    printArray(a,n);
-    cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
-
+    if (state.print_to_console) {
+        cout<<"\n(MERGE)Sorted Array : "<<endl;
+        printArray(a,n);
+        cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    }
     //QS.TIME
     copy(b,b+n,a);
     start = chrono::high_resolution_clock::now();
@@ -255,13 +266,16 @@ void RunBenchmark(BenchmarkState& state) {
     end = chrono::high_resolution_clock::now();
     duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
     duration_us = duration_ns /1000.0;
+    if (duration_us < 0.001) duration_us = 0.001;
     duration_ms = duration_ns /1000000.0;
     state.latest_ns[3] = (double)duration_ns;
     state.latest_us[3] = duration_us;
     state.latest_ms[3] = duration_ms;
-    cout<<"\n(QUICK)Sorted Array : "<<endl;
-    printArray(a,n);
-    cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    if (state.print_to_console) {
+        cout<<"\n(QUICK)Sorted Array : "<<endl;
+        printArray(a,n);
+        cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    }
 
     //HS.TIME
     copy(b,b+n,a);
@@ -270,13 +284,16 @@ void RunBenchmark(BenchmarkState& state) {
     end = chrono::high_resolution_clock::now();
     duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
     duration_us = duration_ns /1000.0;
+    if (duration_us < 0.001) duration_us = 0.001;
     duration_ms = duration_ns /1000000.0;
     state.latest_ns[4] = (double)duration_ns;
     state.latest_us[4] = duration_us;
     state.latest_ms[4] = duration_ms;
-    cout<<"\n(HEAP)Sorted Array : "<<endl;
-    printArray(a,n);
-    cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    if (state.print_to_console) {
+        cout<<"\n(HEAP)Sorted Array : "<<endl;
+        printArray(a,n);
+        cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    }
 
     //SS.TIME
     copy(b,b+n,a);
@@ -285,13 +302,16 @@ void RunBenchmark(BenchmarkState& state) {
     end = chrono::high_resolution_clock::now();
     duration_ns = duration_cast<chrono::nanoseconds>(end - start).count();
     duration_us = duration_ns /1000.0;
+    if (duration_us < 0.001) duration_us = 0.001;
     duration_ms = duration_ns /1000000.0;
     state.latest_ns[5] = (double)duration_ns;
     state.latest_us[5] = duration_us;
     state.latest_ms[5] = duration_ms;
-    cout<<"\n(SHELL)Sorted Array : "<<endl;
-    printArray(a,n);
-    cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    if (state.print_to_console) {
+        cout<<"\n(SHELL)Sorted Array : "<<endl;
+        printArray(a,n);
+        cout<<"Process Time : "<<fixed<<setprecision(2)<<duration_ns<<" ns. "<<duration_us<<" us. "<<duration_ms<<" ms. "<<endl;
+    }
 
     if (state.history_count < max_run) {
         int idx = state.history_count++;
@@ -306,17 +326,23 @@ void RunBenchmark(BenchmarkState& state) {
 
 //OpenGL.GLFW3.ImGUI.ImPlot
 int main(){
-    if (!glfwInit()) return 1;
+    if (!glfwInit()) {
+        cout<<"GLFW FAILED TO LAUNCH - LINE 330";
+        return 1;
+    }
 
     const char *glsl_version = "#version 330 core\n";
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 
     //Create Window
-    GLFWwindow *window = glfwCreateWindow(1280, 960, "Algorithm Sorting Benchmark", nullptr, nullptr);
-    if (!window) return 1;
+    GLFWwindow *window = glfwCreateWindow(1280,960, "Algorithm Sorting Benchmark 1 (Fixed Parameter)", nullptr, nullptr);
+    if (!window) {
+        cout<<"GLFW WINDOW FAILED TO LAUNCH - LINE 339";
+        return 1;
+    }
     glfwMakeContextCurrent(window);
-    glfwSwapInterval(1);
+    glfwSwapInterval(1); //VSync *very cool
 
     IMGUI_CHECKVERSION(); //Check version
     ImGui::CreateContext();
@@ -326,10 +352,12 @@ int main(){
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init(glsl_version);
 
-    BenchmarkState state; //Log_Scale
+    BenchmarkState state;
     bool use_log_scale = true;
+    bool enable_zoom = false;
+    bool light_mode = false;
 
-    RunBenchmark(state);
+    RunBenchmark(state); // Note : state.history_us and state.latest_us both record time, but history belong to 2D array to work with state.history.n
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
@@ -342,16 +370,16 @@ int main(){
         ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
         ImGui::Begin("Sorting Benchmark", nullptr, ImGuiWindowFlags_NoSavedSettings);
 
-        ImGui::SetNextItemWidth(180);
-        ImGui::InputInt("Element (N)", &state.n, 500, 2000);
-        if (state.n<5) state.n=5;
+        ImGui::SetNextItemWidth(150); // TextBox Limit
+        ImGui::InputInt("Element (N)", &state.n, 100, 500);
+        if (state.n<4) state.n=4;
         if (state.n > MAX_ELEMENT) state.n= MAX_ELEMENT;
 
         ImGui::SameLine();
-        if (ImGui::Button("Run Benchmark", ImVec2(180, 20))) {
+        if (ImGui::Button("Run Benchmark", ImVec2(100, 20))) {
             RunBenchmark(state);
         }
-        ImGui::SameLine();
+        ImGui::SameLine(); //Sort All Size
         if (ImGui::Button("Sweep(All Sizes)")) {
             const int sizes[9] = {10,25,50,100,250,500,2500,5000,10000};
             for (int i = 0; i < 9; i++) {
@@ -359,41 +387,100 @@ int main(){
                 RunBenchmark(state);
             }
         }
-        ImGui::SameLine();
+        ImGui::SameLine(); //Wipe History
         if (ImGui::Button("Clear History")) {
             state.history_count = 0;
         }
+        ImGui::SameLine();// Exportation
+        if (ImGui::Button("Export Data (CSV)")) {
+            ofstream file("result.csv");
+            if (file.is_open()) {
+                file<<"(Microsecond : us)\n"<<"Insertion-Sort, Bubble-Sort, Merge-Sort, Quick-Sort, Heap-Sort, Shell-Sort\n";
+                for (int j = 0; j < state.history_count; j++) {
+                    file<<fixed<<setprecision(0)<<state.history_n[j]<<" Data"<<"\n";
+                    for (int i = 0; i < 6; i++) {
+                        file<<fixed<<setprecision(3)<<state.history_us[i][j]<<" , ";
+                    }
+                    file<<"us\n";
+                }
+                file.close();
+                cout<<"Saved result.csv"<<endl;
+            }
+        }
+
         ImGui::SameLine();
         ImGui::Checkbox("Use Log Scale", &use_log_scale);
+
+        ImGui::SameLine();
+        ImGui::Checkbox("Enable Zoom", &enable_zoom);
+
+        ImGui::SameLine();
+        ImGui::Checkbox("Flashbang", &light_mode);
+
 
         ImGui::Separator();
 
         char bar_title[50];
-        snprintf(bar_title, sizeof(bar_title), "Sorting Benchmark %d", state.n);
-        const double positions[6] = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
+        snprintf(bar_title, sizeof(bar_title), "Sorting %d Data", state.n);
+        double positions[6] = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
+
+        if (light_mode) { // Light Mode "Highly NOT recommended"
+            ImGui::StyleColorsLight();
+        }else {
+            ImGui::StyleColorsDark();
+        }
 
         if (ImPlot::BeginPlot(bar_title, ImVec2(-1,300))) {
-            ImPlot::SetupAxes("Algorithm", "Time(us)",ImPlotAxisFlags_AutoFit, ImPlotAxisFlags_AutoFit);
+
+            ImPlot::SetupAxes("Algorithms", "Time(us)",ImPlotAxisFlags_AutoFit, ImPlotAxisFlags_AutoFit);
             if (use_log_scale) ImPlot::SetupAxisScale(ImAxis_Y1, ImPlotScale_Log10);
             ImPlot::SetupAxisTicks(ImAxis_X1, positions, 6,state.labels);
-            ImPlot::PlotBars("Time (us)", state.latest_us, 6, 0.5);
+            ImVec4 bar_colours[6] = {
+                ImVec4(0.84f, 1.50f, 0.61f, 1.0f),
+                ImVec4(0.62f, 0.63f, 0.91f, 1.0f),
+                ImVec4(1.00f, 0.53f, 0.00f, 1.0f),
+                ImVec4(1.00f, 0.00f, 0.19f, 1.0f),
+                ImVec4(0.96f, 0.15f, 0.56f, 1.0f),
+                ImVec4(1.00f, 0.94f, 0.00f, 1.0f),
+            };
+            for (int i = 0; i < 6; i++) {
+                ImPlotSpec spec;
+                spec.FillColor = bar_colours[i];
+                spec.LineColor = bar_colours[i];
+                ImPlot::PlotBars(state.labels[i], &positions[i], &state.latest_us[i] ,1, 0.5, spec);
+            }
+
             ImPlot::EndPlot();
         }
-        if (ImPlot::BeginPlot("Scaling", ImVec2(-1,280))) {
-            ImPlot::SetupAxes("Element(N)", "Time(us)", ImPlotAxisFlags_AutoFit, ImPlotAxisFlags_AutoFit);
+        if (ImPlot::BeginPlot("Scaling", ImVec2(-1,380))) {
+            if (enable_zoom) {
+                ImPlot::SetupAxes("Element(N)", "Time(us)");
+            }else {
+                ImPlot::SetupAxes("Element(N)", "Time(us)", ImPlotAxisFlags_AutoFit, ImPlotAxisFlags_AutoFit);
+            }
             if (use_log_scale)ImPlot::SetupAxisScale(ImAxis_Y1, ImPlotScale_Log10);
             ImPlot::SetupLegend(ImPlotLocation_NorthWest);
 
             if (state.history_count>0) {
+                ImVec4 alg_colours[6] = {
+                    ImVec4(0.84f, 1.50f, 0.61f, 1.0f),
+                    ImVec4(0.62f, 0.63f, 0.91f, 1.0f),
+                    ImVec4(1.00f, 0.53f, 0.00f, 1.0f),
+                    ImVec4(1.00f, 0.00f, 0.19f, 1.0f),
+                    ImVec4(0.96f, 0.15f, 0.56f, 1.0f),
+                    ImVec4(1.00f, 0.94f, 0.00f, 1.0f),
+                };
                 ImPlotSpec spec;
-                spec.Marker = ImPlotMarker_Circle;
+                spec.Marker = ImPlotMarker_Square;
                 for (int i = 0; i < 6; i++) {
-                    ImPlot::PlotLine(state.labels[i], state.history_n, state.history_us[i], state.history_count);
+                    spec.FillColor = alg_colours[i];
+                    spec.LineColor = alg_colours[i];
+                    ImPlot::PlotLine(state.labels[i], state.history_n, state.history_us[i], state.history_count,spec);
                 }
                 }
             ImPlot::EndPlot();
             }
-        if (ImGui::BeginTable("Result Table", 4 , ImGuiTableFlags_Borders |ImGuiTableFlags_RowBg)){
+        if (ImGui::BeginTable("Result Table", 4 , ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable)) {
             ImGui::TableSetupColumn("Algorithm");
             ImGui::TableSetupColumn("Nanoseconds");
             ImGui::TableSetupColumn("Microseconds");
@@ -425,10 +512,11 @@ int main(){
     }
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
-    ImGui::DestroyContext();
     ImPlot::DestroyContext();
+    ImGui::DestroyContext();
     glfwDestroyWindow(window);
     glfwTerminate();
+
     return 0;
 
 }

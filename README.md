@@ -12,7 +12,7 @@ Note : This is pure amateur work with the assist of the mighty internet resource
 * [ImPlot](https://github.com/epezent/implot) — Immediate-mode plotting library (MIT License)
 * [GLFW](https://github.com/glfw/glfw) — Window and OpenGL context management (zlib/libpng License)
 
-## Algorithm Included 
+## Algorithm Sorting Method Included 
 * Bubble Sort
 * Insertion Sort
 * Shell Sort
@@ -20,12 +20,13 @@ Note : This is pure amateur work with the assist of the mighty internet resource
 * Quick Sort
 * Merge Sort
 
-## Function 
-* Export Data into csv file.
-* Customizable size.
-* Sweep - Go through every size and sorting method.
-* Light & Dark mode base on preference.
-* Zoom in & out for closer look in the line charts.
-
+## Features
+* Export data into csv file (Microsecond only)
+* Customizable size for arrays
+* Sweep - Go through every size and sorting method
+* Light & Dark mode base on preference
+* Zoom in & out for closer look in the line charts
+* Scaling base on logarithm for larger datasets
+* Accurate unit of processing time (Nanosecond, Microsecond and Millisecond)
 
 

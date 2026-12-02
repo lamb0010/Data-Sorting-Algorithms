@@ -12,7 +12,7 @@ Note : This is pure amateur work with the assist of the mighty internet resource
 * [ImPlot](https://github.com/epezent/implot) — Immediate-mode plotting library (MIT License)
 * [GLFW](https://github.com/glfw/glfw) — Window and OpenGL context management (zlib/libpng License)
 
-## Algorithm Sorting Method Included 
+## Sorting Algorithm Included 
 * Bubble Sort
 * Insertion Sort
 * Shell Sort
